@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: false },  // ✅ убирает всё: горы, "Hi there", все вкладки
   css: ['~/assets/css/main.css'],
   app: {
     head: {
