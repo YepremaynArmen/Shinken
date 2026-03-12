@@ -36,14 +36,29 @@ html, body {
   font-weight: 900;
   text-shadow: 0 0 60px rgba(139, 0, 0, 0.8);
   margin-bottom: 3rem;
-  letter-spacing: 0.1em;
-  line-height: 0.9;
+  letter-spacing: 0.05em;        /* ← Было 0.1em */
+  line-height: 1.05;             /* ← Было 0.9 */
+  padding: 0 3rem 1rem 3rem;     /* ← Добавлены отступы снизу */
+  display: block;                /* ← Явно */
+  max-width: 90vw;               /* ← Ограничение */
+  overflow: visible !important;  /* ← Видимый обрез */
+  
   background: linear-gradient(45deg, #ffffff, #ff6b6b);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: glow 3s ease-in-out infinite alternate;
 }
+
+.highlight-box {
+  background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(239,68,68,0.2));
+  border: 1px solid rgba(251,191,36,0.4);
+  padding: 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 3rem;
+}
+
 
 @keyframes glow {
   from { filter: drop-shadow(0 0 20px #ff6b6b); }
@@ -56,4 +71,45 @@ html, body {
   letter-spacing: 0.3em;
   opacity: 0.9;
   margin-bottom: 1rem;
+}
+
+.carousel-image {
+  width: 1330px !important;
+  height: 600px !important;
+  object-fit: cover;
+  display: block;
+}
+
+.main-slide {
+  transition: all 4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Добавьте scale для текущего слайда, если нужно */
+  transform: scale(1.1);
+}
+
+.content-text {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  padding: 3rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.95);
+}
+
+.content-text p {
+  margin-bottom: 2rem;
+}
+
+
+.hover-effect:hover {
+  background: rgba(37, 99, 235, 0.4) !important;
+  transform: translateY(-2px);
+}
+
+.nav-hover:hover {
+  background: rgba(255,255,255,0.1);
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }

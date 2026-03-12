@@ -1,9 +1,6 @@
 <template>
-  <div>
-    <Hero />
-  </div>
 </template>
 
 <script setup>
-// Автоимпорт компонента Hero
+await navigateTo('/hero')
 </script>

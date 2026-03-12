@@ -1,18 +1,16 @@
 ﻿<template>
-  <div>
-    <!-- ЛОГОТИП ЛЕВОГО ВЕРХНЕГО (кроме главной) -->
-    <header v-if="$route.path !== '/'" class="fixed top-4 left-4 z-50">
-      <NuxtLink to="/">
-        <img 
-          src="/logo3.png" 
-          alt="Синкен Клуб" 
-          class="w-12 h-12 md:w-14 md:h-14 hover:scale-110 transition-all duration-300 drop-shadow-xl"
-        />
-      </NuxtLink>
-    </header>
+  <div class="min-h-screen flex font-serif">
     
-    <main class="pt-0">
-      <slot />
+    <!-- 🔵 СИНЯЯ ПАНЕЛЬ (z-index повыше) -->
+    <aside class="w-64 bg-blue-900 text-white p-8 fixed h-full z-50 shadow-xl">
+      <div class="mb-12">
+        <!-- <h1 class="text-3xl font-black tracking-widest mb-6">神剣剣</h1> -->
+      </div>
+    </aside>
+
+    <!-- ✅ КОНТЕНТ С ПРАВИЛЬНЫМ ОТСТУПОМ -->
+    <main class="ml-64 flex-1 bg-white min-h-screen py-12 px-8">
+      <NuxtPage />
     </main>
   </div>
 </template>
